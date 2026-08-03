@@ -12,7 +12,7 @@ require (
 	github.com/nats-io/nats.go v1.38.0
 	github.com/spf13/cobra v1.9.1
 	github.com/spf13/viper v1.20.0
-	go.uber.org/zap v1.27.0
+	go.uber.org/zap v1.28.0
 	golang.org/x/crypto v0.46.0
 	google.golang.org/grpc v1.70.0
 	google.golang.org/protobuf v1.36.4
