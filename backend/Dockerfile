@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/auth-service      
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/api-gateway        ./services/api-gateway/cmd/
 
 # ── Runtime ──────────────────────────────────────────────
-FROM alpine:3.20
+FROM alpine:3.24
 
 # ca-certificates is required for outbound HTTPS calls to LLM endpoints.
 RUN apk add --no-cache ca-certificates && \
