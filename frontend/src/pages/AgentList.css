@@ -1,0 +1,9 @@
+.agent-table th,
+.agent-table td {
+  width: auto;
+}
+
+.agent-table th:last-child,
+.agent-table td:last-child {
+  width: 140px;
+}

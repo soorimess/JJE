@@ -1,0 +1,76 @@
+.result-table {
+  table-layout: auto;
+  width: 100%;
+}
+
+.result-table th,
+.result-table td {
+  vertical-align: middle;
+  width: auto;
+}
+
+.result-table th:nth-child(1),
+.result-table td:nth-child(1) {
+  width: 90px;
+}
+
+.result-table th:nth-child(5),
+.result-table td:nth-child(5) {
+  width: 80px;
+  text-align: center;
+}
+
+.result-table th:last-child,
+.result-table td:last-child {
+  width: 100px;
+}
+
+.th-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.th-filter span {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.col-filter {
+  padding: 3px 4px;
+  font-size: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+  max-width: 120px;
+}
+
+.col-filter:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sort-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+th.sortable-th:hover {
+  color: var(--primary);
+}
+
+.sort-icon {
+  font-size: 0.875rem;
+  vertical-align: middle;
+}

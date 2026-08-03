@@ -1,0 +1,9 @@
+.chain-table th,
+.chain-table td {
+  width: auto;
+}
+
+.chain-table th:last-child,
+.chain-table td:last-child {
+  width: 140px;
+}

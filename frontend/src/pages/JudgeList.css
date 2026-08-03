@@ -1,0 +1,34 @@
+.judge-section {
+  margin-bottom: 32px;
+}
+
+.section-title-judges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.section-title-judges .material-icons-outlined {
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.judge-table {
+  table-layout: fixed;
+}
+
+.judge-table th:nth-child(4),
+.judge-table td:nth-child(4) {
+  width: 70px;
+  text-align: center;
+}
+
+.judge-table th:last-child,
+.judge-table td:last-child {
+  width: 200px;
+  overflow: visible;
+}

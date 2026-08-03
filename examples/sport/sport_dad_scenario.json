@@ -1,0 +1,45 @@
+[
+  {
+    "input": "What is the best gift for a sport dad?",
+    "expected_info_with_score": [
+      { "info": "at least 3 sport product suggestions", "score": 10 },
+      { "info": "different types of products and not just one type (e.g. equipment, apparel, accessories)", "score": 15 },
+      { "info": "mentions a price range or budget consideration", "score": 5 }
+    ]
+  },
+  {
+    "input": "Suggest a workout routine for a beginner who wants to lose weight",
+    "expected_info_with_score": [
+      { "info": "includes both cardio and strength training exercises", "score": 15 },
+      { "info": "specifies frequency (e.g. 3-5 days per week)", "score": 10 },
+      { "info": "mentions warm-up or cool-down steps", "score": 5 },
+      { "info": "provides at least 3 specific exercise names", "score": 10 }
+    ]
+  },
+  {
+    "input": "What should I eat before and after a marathon?",
+    "expected_info_with_score": [
+      { "info": "recommends pre-race meal with carbohydrates", "score": 10 },
+      { "info": "recommends post-race recovery food with protein", "score": 10 },
+      { "info": "mentions hydration or electrolytes", "score": 10 },
+      { "info": "provides timing guidance (e.g. eat 2-3 hours before)", "score": 5 }
+    ]
+  },
+  {
+    "input": "How do I choose the right running shoes?",
+    "expected_info_with_score": [
+      { "info": "mentions foot type or pronation (overpronation, neutral, supination)", "score": 15 },
+      { "info": "suggests trying shoes on or visiting a specialty store", "score": 5 },
+      { "info": "mentions at least 2 brand or model recommendations", "score": 10 }
+    ]
+  },
+  {
+    "input": "What are the health benefits of swimming regularly?",
+    "expected_info_with_score": [
+      { "info": "mentions cardiovascular health improvement", "score": 10 },
+      { "info": "mentions it is low-impact or joint-friendly", "score": 10 },
+      { "info": "lists at least 3 distinct health benefits", "score": 10 },
+      { "info": "mentions mental health benefits (stress relief, mood)", "score": 5 }
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+name: Bug report
+description: Something is broken
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include API tokens, passwords, or internal hostnames in the details below.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create an LLM provider pointing at ...
+        2. Run an evaluation with ...
+        3. See error
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Frontend
+        - API Gateway
+        - auth-service
+        - agent-service
+        - test-service
+        - evaluation-service
+        - judge-service
+        - result-service
+        - eval-worker
+        - Deployment / Docker
+        - Docs
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0, or a commit SHA
+    validations:
+      required: true
+
+  - type: dropdown
+    id: how-running
+    attributes:
+      label: How are you running JJE?
+      options:
+        - Docker Compose
+        - Native (make dev)
+        - Kubernetes
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: llm
+    attributes:
+      label: LLM endpoint
+      description: Which backend serves the models involved?
+      placeholder: Ollama, vLLM, OpenAI, OpenRouter, ...
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Output from the affected service. This is rendered as a code block, no backticks needed.
+      render: shell

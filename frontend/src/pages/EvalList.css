@@ -1,0 +1,20 @@
+.eval-table {
+  table-layout: auto;
+  width: 100%;
+}
+
+.eval-table th,
+.eval-table td {
+  vertical-align: middle;
+  width: auto;
+}
+
+.eval-table th:nth-child(1),
+.eval-table td:nth-child(1) {
+  width: 90px;
+}
+
+.eval-table th:last-child,
+.eval-table td:last-child {
+  width: 140px;
+}

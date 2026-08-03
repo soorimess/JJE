@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package evaluation;
+
+option go_package = "github.com/soorimess/JJE/proto/evaluation";
+
+import "google/protobuf/timestamp.proto";
+
+service EvaluationService {
+  rpc CreateEvaluation(CreateEvaluationRequest) returns (EvaluationResponse);
+  rpc GetEvaluation(GetEvaluationRequest)       returns (EvaluationResponse);
+  rpc ListEvaluations(ListEvaluationsRequest)   returns (ListEvaluationsResponse);
+  rpc UpdateStatus(UpdateStatusRequest)         returns (EvaluationResponse);
+}
+
+// ── Enums ───────────────────────────────────────────────────
+
+enum EvaluationType {
+  SINGLE_AGENT = 0;
+  CHAIN         = 1;
+}
+
+enum EvaluationStatus {
+  PENDING   = 0;
+  RUNNING   = 1;
+  COMPLETED = 2;
+  FAILED    = 3;
+}
+
+// ── Messages ────────────────────────────────────────────────
+
+message CreateEvaluationRequest {
+  string user_id           = 1;
+  string agent_id          = 2;
+  string chain_id          = 3;
+  EvaluationType type      = 4;
+  bytes  scenario_file     = 6;
+  string scenario_format   = 7;
+  string judge_panel_id    = 8;
+  string scenario_id       = 9;
+}
+
+message GetEvaluationRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListEvaluationsRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateStatusRequest {
+  string id             = 1;
+  EvaluationStatus status = 2;
+}
+
+message EvaluationResponse {
+  string id                    = 1;
+  string user_id               = 2;
+  string agent_id              = 3;
+  string chain_id              = 4;
+  EvaluationType type          = 5;
+  EvaluationStatus status      = 6;
+  google.protobuf.Timestamp created_at   = 8;
+  google.protobuf.Timestamp updated_at   = 9;
+  google.protobuf.Timestamp completed_at = 10;
+  string judge_panel_id        = 11;
+  string scenario_id           = 12;
+}
+
+message ListEvaluationsResponse {
+  repeated EvaluationResponse evaluations = 1;
+  int32 total                             = 2;
+}
