@@ -1,0 +1,234 @@
+syntax = "proto3";
+
+package judge;
+
+option go_package = "github.com/soorimess/JJE/proto/judge";
+
+import "google/protobuf/timestamp.proto";
+
+service JudgeService {
+  // ── CRUD ──────────────────────────────────────────────────
+  rpc CreateJudge(CreateJudgeRequest)   returns (JudgeResponse);
+  rpc GetJudge(GetJudgeRequest)         returns (JudgeResponse);
+  rpc ListJudges(ListJudgesRequest)     returns (ListJudgesResponse);
+  rpc UpdateJudge(UpdateJudgeRequest)   returns (JudgeResponse);
+  rpc DeleteJudge(DeleteJudgeRequest)   returns (DeleteJudgeResponse);
+
+  // ── Panels ────────────────────────────────────────────────
+  rpc CreatePanel(CreatePanelRequest)   returns (PanelResponse);
+  rpc GetPanel(GetPanelRequest)         returns (PanelResponse);
+  rpc ListPanels(ListPanelsRequest)     returns (ListPanelsResponse);
+  rpc UpdatePanel(UpdatePanelRequest)   returns (PanelResponse);
+  rpc DeletePanel(DeletePanelRequest)   returns (DeleteJudgeResponse);
+
+  // ── Evaluation judging ────────────────────────────────────
+  rpc JudgeItem(JudgeItemRequest)   returns (JudgeItemResponse);
+  rpc JudgeBatch(JudgeBatchRequest) returns (JudgeBatchResponse);
+}
+
+// ── Judge role enum ─────────────────────────────────────────
+
+enum JudgeRole {
+  JURY  = 0;
+  FINAL = 1;
+}
+
+// ── CRUD messages ───────────────────────────────────────────
+
+message CreateJudgeRequest {
+  string    user_id             = 1;
+  string    name                = 2;
+  JudgeRole role                = 3;
+  string    llm_endpoint        = 4;
+  string    llm_model           = 5;
+  string    llm_token           = 6;
+  string    system_prompt       = 7;
+  double    temperature         = 8;
+  bool      openai_compatible   = 9;
+  int32     timeout_seconds     = 10;
+  string    llm_provider_id     = 11;
+  double    top_p               = 12;
+  int32     max_tokens          = 13;
+  double    frequency_penalty   = 14;
+  int32     top_k               = 15;
+  double    repetition_penalty  = 16;
+  double    presence_penalty    = 17;
+}
+
+message GetJudgeRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListJudgesRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateJudgeRequest {
+  string    id                  = 1;
+  string    user_id             = 2;
+  string    name                = 3;
+  JudgeRole role                = 4;
+  string    llm_endpoint        = 5;
+  string    llm_model           = 6;
+  string    llm_token           = 7;
+  string    system_prompt       = 8;
+  double    temperature         = 9;
+  bool      openai_compatible   = 10;
+  int32     timeout_seconds     = 11;
+  string    llm_provider_id     = 12;
+  double    top_p               = 13;
+  int32     max_tokens          = 14;
+  double    frequency_penalty   = 15;
+  int32     top_k               = 16;
+  double    repetition_penalty  = 17;
+  double    presence_penalty    = 18;
+}
+
+message DeleteJudgeRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message DeleteJudgeResponse {
+  bool success = 1;
+}
+
+message JudgeResponse {
+  string    id                  = 1;
+  string    user_id             = 2;
+  string    name                = 3;
+  JudgeRole role                = 4;
+  string    llm_endpoint        = 5;
+  string    llm_model           = 6;
+  string    llm_token           = 7;
+  string    system_prompt       = 8;
+  double    temperature         = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+  bool      openai_compatible   = 12;
+  int32     timeout_seconds     = 13;
+  string    llm_provider_id     = 14;
+  double    top_p               = 15;
+  int32     max_tokens          = 16;
+  double    frequency_penalty   = 17;
+  int32     top_k               = 18;
+  double    repetition_penalty  = 19;
+  double    presence_penalty    = 20;
+}
+
+message ListJudgesResponse {
+  repeated JudgeResponse judges = 1;
+  int32 total                   = 2;
+}
+
+// ── Single item judging ─────────────────────────────────────
+
+message JudgeItemRequest {
+  string agent_response    = 1;
+  string expected_info     = 2;
+  int32  max_score         = 3;
+  string original_input    = 4;
+  string user_id           = 5;
+}
+
+message JudgeVote {
+  string judge_id   = 1;
+  bool   vote       = 2;
+  double confidence  = 3;
+  string reasoning   = 4;
+  string judge_name  = 5;
+}
+
+message JudgeItemResponse {
+  bool   passed        = 1;
+  int32  score_awarded = 2;
+  string reasoning     = 3;
+  repeated JudgeVote votes = 4;
+}
+
+// ── Batch judging (all expected_info for one response) ──────
+
+message ExpectedInfoInput {
+  string id               = 1;
+  string info_description = 2;
+  int32  max_score        = 3;
+}
+
+message JudgeBatchRequest {
+  string agent_response                   = 1;
+  string original_input                   = 2;
+  repeated ExpectedInfoInput expected_items = 3;
+  string user_id                          = 4;
+  string judge_panel_id                   = 5;
+}
+
+message BatchItemResult {
+  string expected_info_id = 1;
+  bool   passed           = 2;
+  int32  score_awarded    = 3;
+  string reasoning        = 4;
+  repeated JudgeVote votes = 5;
+}
+
+message JudgeBatchResponse {
+  repeated BatchItemResult results = 1;
+  int32 total_score                = 2;
+  int32 max_possible_score         = 3;
+}
+
+// ── Panel CRUD messages ─────────────────────────────────────
+
+message CreatePanelRequest {
+  string user_id                    = 1;
+  string name                       = 2;
+  string final_judge_id             = 3;
+  repeated string jury_judge_ids    = 4;
+}
+
+message GetPanelRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListPanelsRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdatePanelRequest {
+  string id                         = 1;
+  string user_id                    = 2;
+  string name                       = 3;
+  string final_judge_id             = 4;
+  repeated string jury_judge_ids    = 5;
+}
+
+message DeletePanelRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message PanelJuryMember {
+  string judge_id   = 1;
+  string judge_name = 2;
+}
+
+message PanelResponse {
+  string id                               = 1;
+  string user_id                          = 2;
+  string name                             = 3;
+  string final_judge_id                   = 4;
+  string final_judge_name                 = 5;
+  repeated PanelJuryMember jury_members   = 6;
+  google.protobuf.Timestamp created_at    = 7;
+  google.protobuf.Timestamp updated_at    = 8;
+}
+
+message ListPanelsResponse {
+  repeated PanelResponse panels = 1;
+  int32 total                   = 2;
+}

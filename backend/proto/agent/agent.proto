@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+package agent;
+
+option go_package = "github.com/soorimess/JJE/proto/agent";
+
+import "google/protobuf/timestamp.proto";
+
+service AgentService {
+  rpc CreateAgent(CreateAgentRequest)   returns (AgentResponse);
+  rpc GetAgent(GetAgentRequest)         returns (AgentResponse);
+  rpc ListAgents(ListAgentsRequest)     returns (ListAgentsResponse);
+  rpc UpdateAgent(UpdateAgentRequest)   returns (AgentResponse);
+  rpc DeleteAgent(DeleteAgentRequest)   returns (DeleteResponse);
+
+  rpc CreateChain(CreateChainRequest)   returns (ChainResponse);
+  rpc GetChain(GetChainRequest)         returns (ChainResponse);
+  rpc ListChains(ListChainsRequest)     returns (ListChainsResponse);
+  rpc UpdateChain(UpdateChainRequest)   returns (ChainResponse);
+  rpc DeleteChain(DeleteChainRequest)   returns (DeleteResponse);
+}
+
+// ── Agent Messages ──────────────────────────────────────────
+
+message CreateAgentRequest {
+  string user_id            = 1;
+  string name               = 2;
+  string llm_address        = 3;
+  string system_prompt      = 4;
+  string config_json        = 5;
+  string llm_provider_id    = 6;
+  double temperature        = 7;
+  double top_p              = 8;
+  int32  max_tokens         = 9;
+  double frequency_penalty  = 10;
+  int32  top_k              = 14;
+  double repetition_penalty = 15;
+  double presence_penalty   = 16;
+}
+
+message GetAgentRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListAgentsRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateAgentRequest {
+  string id                 = 1;
+  string user_id            = 2;
+  string name               = 3;
+  string llm_address        = 4;
+  string system_prompt      = 5;
+  string config_json        = 6;
+  string llm_provider_id    = 7;
+  double temperature        = 8;
+  double top_p              = 9;
+  int32  max_tokens         = 10;
+  double frequency_penalty  = 11;
+  int32  top_k              = 12;
+  double repetition_penalty = 13;
+  double presence_penalty   = 14;
+}
+
+message DeleteAgentRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message AgentResponse {
+  string id                 = 1;
+  string user_id            = 2;
+  string name               = 3;
+  string llm_address        = 4;
+  string system_prompt      = 5;
+  string config_json        = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  string llm_provider_id    = 9;
+  double temperature        = 10;
+  double top_p              = 11;
+  int32  max_tokens         = 12;
+  double frequency_penalty  = 13;
+  int32  top_k              = 14;
+  double repetition_penalty = 15;
+  double presence_penalty   = 16;
+}
+
+message ListAgentsResponse {
+  repeated AgentResponse agents = 1;
+  int32 total                   = 2;
+}
+
+// ── Chain Messages ──────────────────────────────────────────
+
+message ChainAgent {
+  string agent_id = 1;
+  int32  position = 2;
+}
+
+message CreateChainRequest {
+  string user_id             = 1;
+  string name                = 2;
+  repeated ChainAgent agents = 3;
+  string description         = 4;
+}
+
+message GetChainRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListChainsRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateChainRequest {
+  string id                  = 1;
+  string user_id             = 2;
+  string name                = 3;
+  repeated ChainAgent agents = 4;
+  string description         = 5;
+}
+
+message DeleteChainRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ChainResponse {
+  string id                  = 1;
+  string user_id             = 2;
+  string name                = 3;
+  repeated ChainAgent agents = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+  string description         = 7;
+}
+
+message ListChainsResponse {
+  repeated ChainResponse chains = 1;
+  int32 total                   = 2;
+}
+
+// ── Shared ──────────────────────────────────────────────────
+
+message DeleteResponse {
+  bool success = 1;
+}

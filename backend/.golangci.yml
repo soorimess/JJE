@@ -1,0 +1,26 @@
+# Deliberately conservative while the codebase catches up. The lint job in CI
+# is advisory (continue-on-error); tighten this file and make it blocking as
+# findings get cleared.
+
+run:
+  timeout: 5m
+
+linters:
+  disable-all: true
+  enable:
+    - govet
+    - ineffassign
+    - misspell
+    - staticcheck
+    - unconvert
+    - unused
+
+issues:
+  exclude-dirs:
+    - proto        # generated protobuf code
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - unused
+  max-issues-per-linter: 0
+  max-same-issues: 0

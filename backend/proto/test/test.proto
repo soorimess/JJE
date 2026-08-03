@@ -1,0 +1,152 @@
+syntax = "proto3";
+
+package test;
+
+option go_package = "github.com/soorimess/JJE/proto/test";
+
+import "google/protobuf/timestamp.proto";
+
+service TestService {
+  rpc CreateTestCases(CreateTestCasesRequest)       returns (CreateTestCasesResponse);
+  rpc GetTestCase(GetTestCaseRequest)               returns (TestCaseResponse);
+  rpc ListByEvaluation(ListByEvaluationRequest)     returns (ListTestCasesResponse);
+  rpc ParseScenarioFile(ParseScenarioFileRequest)   returns (CreateTestCasesResponse);
+
+  // Scenario CRUD
+  rpc CreateScenario(CreateScenarioRequest)         returns (ScenarioResponse);
+  rpc GetScenario(GetScenarioRequest)               returns (ScenarioDetailResponse);
+  rpc ListScenarios(ListScenariosRequest)           returns (ListScenariosResponse);
+  rpc UpdateScenario(UpdateScenarioRequest)         returns (ScenarioResponse);
+  rpc DeleteScenario(DeleteScenarioRequest)         returns (DeleteScenarioResponse);
+}
+
+// ── Expected Info ───────────────────────────────────────────
+
+message ExpectedInfoItem {
+  string info_description = 1;
+  int32  max_score        = 2;
+  string agent_id         = 3;
+}
+
+// ── Test Case ───────────────────────────────────────────────
+
+message TestCaseInput {
+  string input_prompt                    = 1;
+  int32  sequence_order                  = 2;
+  repeated ExpectedInfoItem expected_info = 3;
+}
+
+message CreateTestCasesRequest {
+  string evaluation_id              = 1;
+  repeated TestCaseInput test_cases = 2;
+}
+
+message CreateTestCasesResponse {
+  repeated string test_case_ids = 1;
+  int32 count                   = 2;
+}
+
+message GetTestCaseRequest {
+  string id = 1;
+}
+
+message ListByEvaluationRequest {
+  string evaluation_id = 1;
+}
+
+message ExpectedInfoResponse {
+  string id               = 1;
+  string test_case_id     = 2;
+  string agent_id         = 3;
+  string info_description = 4;
+  int32  max_score        = 5;
+}
+
+message TestCaseResponse {
+  string id              = 1;
+  string evaluation_id   = 2;
+  string input_prompt    = 3;
+  int32  sequence_order  = 4;
+  repeated ExpectedInfoResponse expected_info = 5;
+  google.protobuf.Timestamp created_at        = 6;
+}
+
+message ListTestCasesResponse {
+  repeated TestCaseResponse test_cases = 1;
+  int32 total                          = 2;
+}
+
+// ── File Parsing ────────────────────────────────────────────
+
+message ParseScenarioFileRequest {
+  string evaluation_id = 1;
+  bytes  file_content  = 2;
+  string file_format   = 3;  // "csv" or "json"
+}
+
+// ── Scenario CRUD ───────────────────────────────────────────
+
+message CreateScenarioRequest {
+  string user_id      = 1;
+  string name         = 2;
+  bytes  file_content = 3;
+}
+
+message GetScenarioRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListScenariosRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateScenarioRequest {
+  string id           = 1;
+  string user_id      = 2;
+  string name         = 3;
+  bytes  file_content = 4;
+}
+
+message DeleteScenarioRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message DeleteScenarioResponse {
+  bool success = 1;
+}
+
+message ScenarioExpectedInfo {
+  string info   = 1;
+  int32  score  = 2;
+}
+
+message ScenarioQuestion {
+  string input                               = 1;
+  repeated ScenarioExpectedInfo expected_info = 2;
+}
+
+message ScenarioResponse {
+  string id        = 1;
+  string user_id   = 2;
+  string name      = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message ScenarioDetailResponse {
+  string id                            = 1;
+  string user_id                       = 2;
+  string name                          = 3;
+  repeated ScenarioQuestion questions  = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message ListScenariosResponse {
+  repeated ScenarioResponse scenarios = 1;
+  int32 total                         = 2;
+}

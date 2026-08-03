@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package result;
+
+option go_package = "github.com/soorimess/JJE/proto/result";
+
+import "google/protobuf/timestamp.proto";
+
+service ResultService {
+  rpc StoreResult(StoreResultRequest)         returns (ResultResponse);
+  rpc GetResult(GetResultRequest)             returns (ResultResponse);
+  rpc GetByEvaluation(GetByEvaluationRequest) returns (EvaluationResultsResponse);
+}
+
+// ── Store ───────────────────────────────────────────────────
+
+message ScoreDetailInput {
+  string expected_info_id          = 1;
+  bool   passed                    = 2;
+  int32  score_awarded             = 3;
+  string judge_reasoning           = 4;
+  string vote_breakdown_json       = 5;
+  string input_prompt              = 6;
+  string agent_response            = 7;
+  string error_log                 = 8;
+  string expected_info_description = 9;
+  int32  max_score                 = 10;
+}
+
+message StoreResultRequest {
+  string evaluation_id                   = 1;
+  string agent_id                        = 2;
+  int32  total_score                     = 3;
+  int32  max_possible_score              = 4;
+  string summary_json                    = 5;
+  repeated ScoreDetailInput score_details = 6;
+}
+
+// ── Read ────────────────────────────────────────────────────
+
+message GetResultRequest {
+  string id = 1;
+}
+
+message GetByEvaluationRequest {
+  string evaluation_id = 1;
+}
+
+// ── Responses ───────────────────────────────────────────────
+
+message ScoreDetailResponse {
+  string id                        = 1;
+  string expected_info_id          = 2;
+  bool   passed                    = 3;
+  int32  score_awarded             = 4;
+  string judge_reasoning           = 5;
+  string vote_breakdown_json       = 6;
+  google.protobuf.Timestamp created_at = 7;
+  string input_prompt              = 8;
+  string agent_response            = 9;
+  string error_log                 = 10;
+  string expected_info_description = 11;
+  int32  max_score                 = 12;
+}
+
+message ResultResponse {
+  string id                 = 1;
+  string evaluation_id      = 2;
+  string agent_id           = 3;
+  int32  total_score        = 4;
+  int32  max_possible_score = 5;
+  string summary_json       = 6;
+  repeated ScoreDetailResponse score_details = 7;
+  google.protobuf.Timestamp created_at       = 8;
+}
+
+message EvaluationResultsResponse {
+  repeated ResultResponse results = 1;
+  int32 overall_total_score       = 2;
+  int32 overall_max_score         = 3;
+}

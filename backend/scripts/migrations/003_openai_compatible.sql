@@ -1,0 +1,1 @@
+ALTER TABLE judges ADD COLUMN IF NOT EXISTS openai_compatible BOOLEAN NOT NULL DEFAULT true;

@@ -1,0 +1,58 @@
+.chain-form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chain-form-topbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chain-form-fields {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chain-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+}
+
+.chain-field-desc {
+  flex: 1;
+}
+
+.chain-field .form-label {
+  margin-bottom: 0;
+}
+
+.chain-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+
+.chain-agent-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  white-space: nowrap;
+}
+
+.chain-agent-count .material-icons-outlined {
+  font-size: 16px;
+}

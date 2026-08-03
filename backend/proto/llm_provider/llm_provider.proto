@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package llm_provider;
+
+option go_package = "github.com/soorimess/JJE/proto/llm_provider";
+
+import "google/protobuf/timestamp.proto";
+
+service LLMProviderService {
+  rpc CreateProvider(CreateProviderRequest)   returns (ProviderResponse);
+  rpc GetProvider(GetProviderRequest)         returns (ProviderResponse);
+  rpc ListProviders(ListProvidersRequest)     returns (ListProvidersResponse);
+  rpc UpdateProvider(UpdateProviderRequest)   returns (ProviderResponse);
+  rpc DeleteProvider(DeleteProviderRequest)   returns (DeleteProviderResponse);
+}
+
+message CreateProviderRequest {
+  string user_id                     = 1;
+  string name                        = 2;
+  string base_url                    = 3;
+  string api_token                   = 4;
+  bool   openai_compatible           = 5;
+  int32  timeout_seconds             = 6;
+  double default_temperature         = 7;
+  double default_top_p               = 8;
+  int32  default_max_tokens          = 9;
+  double default_frequency_penalty   = 10;
+  int32  default_top_k               = 14;
+  double default_repetition_penalty  = 15;
+  double default_presence_penalty    = 16;
+}
+
+message GetProviderRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message ListProvidersRequest {
+  string user_id = 1;
+  int32  page    = 2;
+  int32  limit   = 3;
+}
+
+message UpdateProviderRequest {
+  string id                          = 1;
+  string user_id                     = 2;
+  string name                        = 3;
+  string base_url                    = 4;
+  string api_token                   = 5;
+  bool   openai_compatible           = 6;
+  int32  timeout_seconds             = 7;
+  double default_temperature         = 8;
+  double default_top_p               = 9;
+  int32  default_max_tokens          = 10;
+  double default_frequency_penalty   = 11;
+  int32  default_top_k               = 12;
+  double default_repetition_penalty  = 13;
+  double default_presence_penalty    = 14;
+}
+
+message DeleteProviderRequest {
+  string id      = 1;
+  string user_id = 2;
+}
+
+message DeleteProviderResponse {
+  bool success = 1;
+}
+
+message ProviderResponse {
+  string id                          = 1;
+  string user_id                     = 2;
+  string name                        = 3;
+  string base_url                    = 4;
+  string api_token                   = 5;
+  bool   openai_compatible           = 6;
+  int32  timeout_seconds             = 7;
+  double default_temperature         = 8;
+  double default_top_p               = 9;
+  int32  default_max_tokens          = 10;
+  double default_frequency_penalty   = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  int32  default_top_k               = 14;
+  double default_repetition_penalty  = 15;
+  double default_presence_penalty    = 16;
+}
+
+message ListProvidersResponse {
+  repeated ProviderResponse providers = 1;
+  int32 total                         = 2;
+}
